@@ -18,7 +18,7 @@ jobs:
           - 2channel-monochrome.yaml
     steps:
       - name: Checkout source code
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
       - name: Create secrets.yaml
@@ -26,6 +26,6 @@ jobs:
           cp .github/ci-secrets.yaml secrets.yaml
         shell: bash
       - name: Build ESPHome firmware to verify configuration
-        uses: esphome/build-action@1ea591a88df2ba3f54cdb205620eefea29400d2e
+        uses: esphome/build-action@1ea591a88df2ba3f54cdb205620eefea29400d2e # v8.2.0
         with:
           yaml-file: ${{ matrix.file }}
