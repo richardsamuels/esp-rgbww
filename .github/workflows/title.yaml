@@ -1,0 +1,15 @@
+name: PR title
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  contents: read
+
+jobs:
+  title:
+    name: Conventional PR title
+    runs-on: ubuntu-latest
+    steps:
+      - uses: richardsamuels/actions/conventional-pr-title@aa1a6aa2e6c7480699adcdf26d2a1c6f9b5cab1f
