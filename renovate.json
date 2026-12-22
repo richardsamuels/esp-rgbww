@@ -8,8 +8,20 @@
   "semanticCommits": "enabled",
   "semanticCommitType": "chore",
   "semanticCommitScope": "deps",
+  "timezone": "Etc/UTC",
+  "schedule": ["* 6-11 * * *"],
+  "separateMajorMinor": false,
   "vulnerabilityAlerts": {
     "enabled": true,
+    "groupName": "security fixes",
+    "groupSlug": "security-fixes",
     "schedule": ["at any time"]
-  }
+  },
+  "packageRules": [
+    {
+      "matchManagers": ["github-actions"],
+      "groupName": "GitHub Actions",
+      "groupSlug": "github-actions"
+    }
+  ]
 }
