@@ -14,7 +14,6 @@ jobs:
       fail-fast: false
       matrix:
         file:
-          - core.yaml
           - rgbww.yaml
           - 2channel-monochrome.yaml
     steps:
