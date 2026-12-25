@@ -2,30 +2,43 @@ name: CI
 
 on:
   pull_request:
+  push:
+    branches: [master]
 
 permissions:
   contents: read
 
 jobs:
   ci:
-    name: Building ${{ matrix.file }}
+    name: Validate and build ESPHome firmware
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        file:
-          - rgbww.yaml
-          - 2channel-monochrome.yaml
+    env:
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
     steps:
       - name: Checkout source code
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
-      - name: Create secrets.yaml
+      - name: Install build tools
         run: |
-          cp .github/ci-secrets.yaml secrets.yaml
+          pipx install uv
+          sudo apt-get update
+          sudo apt-get install -y ccache
+      - name: Validate and compile all configurations
         shell: bash
-      - name: Build ESPHome firmware to verify configuration
-        uses: esphome/build-action@1ea591a88df2ba3f54cdb205620eefea29400d2e # v8.2.0
-        with:
-          yaml-file: ${{ matrix.file }}
+        env:
+          IDF_CCACHE_ENABLE: "1"
+        run: |
+          configs=()
+          for config in *.yaml; do
+            case "$config" in
+              secrets.yaml|example.yaml|*.example.yaml) continue ;;
+            esac
+            configs+=("$config")
+          done
+          cp .github/ci-secrets.yaml secrets.yaml
+          uv run --locked esphome config "${configs[@]}"
+          uv run --locked esphome compile "${configs[@]}"
+      - name: Show compiler cache statistics
+        if: always()
+        run: ccache --show-stats
