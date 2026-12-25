@@ -1,0 +1,32 @@
+esp32:
+  board: nodemcu-32s
+  #variant: esp32
+  framework:
+    #type: arduino
+    type: esp-idf
+
+esphome:
+  name: "bed-sensor"
+
+# Enable logging
+logger:
+  logs:
+    esp-idf: ERROR
+
+<<: !include secrets.yaml
+
+sensor:
+  - platform: internal_temperature
+    name: "ESP32 Die Temp"
+
+
+binary_sensor:
+   - platform: esp32_touch
+     name: "Bed Occupancy"
+     pin: GPIO32
+# See step 11
+     threshold: 4
+     id: bed_occupancy
+
+esp32_touch:
+  setup_mode: true

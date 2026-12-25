@@ -46,29 +46,34 @@ output:
     max_power: 80%
     min_power: 1%
     zero_means_zero: true
+    frequency: 9765Hz
   - platform: ledc
     id: output_g
     pin: GPIO7
     max_power: 80%
     min_power: 1%
+    frequency: 9765Hz
     zero_means_zero: true
   - platform: ledc
     id: output_b
     pin: GPIO6
     max_power: 80%
     min_power: 1%
+    frequency: 9765Hz
     zero_means_zero: true
   - platform: ledc
     id: output_cw
     pin: GPIO5
     max_power: 80%
     min_power: 1%
+    frequency: 9765Hz
     zero_means_zero: true
   - platform: ledc
     id: output_ww
     pin: GPIO3
     max_power: 80%
     min_power: 1%
+    frequency: 9765Hz
     zero_means_zero: true
 
 sensor:

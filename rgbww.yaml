@@ -15,4 +15,4 @@ light:
     cold_white_color_temperature: 6500 K
     warm_white_color_temperature: 2300 K
     color_interlock: true
-    restore_mode: RESTORE_DEFAULT_OFF
+    restore_mode: ALWAYS_OFF
