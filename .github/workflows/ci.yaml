@@ -29,7 +29,13 @@ jobs:
         env:
           IDF_CCACHE_ENABLE: "1"
         run: |
-          configs=(*.yaml)
+          configs=()
+          for config in *.yaml; do
+            case "$config" in
+              secrets.yaml|example.yaml|*.example.yaml) continue ;;
+            esac
+            configs+=("$config")
+          done
           cp .github/ci-secrets.yaml secrets.yaml
           uv run --locked esphome config "${configs[@]}"
           uv run --locked esphome compile "${configs[@]}"
