@@ -2,7 +2,7 @@
 name = "esp-rgbww"
 version = "0.1.0"
 description = "ESP RGBWW LED controller using ESPHome"
-#requires-python = ">=3.11, <3.14"
+requires-python = ">=3.12"
 dependencies = [
     "esphome==2026.8.1",
 ]
